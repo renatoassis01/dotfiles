@@ -8,7 +8,8 @@ export GIT_PAGER="delta"
 export PATH="/opt/homebrew/bin:$PATH"
 export PATH="/usr/local/bin:$PATH"
 export PATH=$HOME/bin:/usr/local/bin:$PATH
-
+export PATH="$HOME/.duckdb/cli/1.4.5":$PATH
+export PATH="$HOME/.dotnet":$PATH
 # =========================================================
 # 🎨 TERMINAL / UI
 # =========================================================
@@ -177,6 +178,9 @@ alias lg='LANG=en_US.UTF-8 lazygit'
 # fzf jump
 alias zd='cd $(fd -t d | fzf)'
 
+
+alias htop='btop'
+
 # =========================================================
 # 🔍 FZF / SEARCH TOOLS
 # =========================================================
@@ -221,3 +225,15 @@ ffs() {
 
 
 eval "$(starship init zsh)"
+
+# Added by Antigravity IDE
+export PATH="/Users/renatoassis/.antigravity-ide/antigravity-ide/bin:$PATH"
+
+# Added by Antigravity IDE
+export PATH="/Users/renatoassis/.antigravity-ide/antigravity-ide/bin:$PATH"
+export PATH="$(brew --prefix libpq)/bin:$PATH"
+export PATH="$HOME/.local/bin:$PATH"
+
+# >>> DuckDB.app >>> added by dux.app so that `duckdb` runs the DuckDB inside it; delete these three lines to undo
+export PATH='/Applications/dux.app/Contents/Helpers/bin':"$PATH"
+# <<< DuckDB.app <<<
