@@ -1,8 +1,7 @@
+tap "alvinmr/tap"
 tap "aprilnea/tap"
 tap "docker/tap", trusted: true
 tap "renatoassis01/tap"
-tap "shayanabbas1/dbdelve", "https://github.com/ShayanAbbas1/homebrew-dbdelve"
-tap "stablyai/orca"
 tap "telepresenceio/telepresence"
 # Run your GitHub Actions locally
 brew "act"
@@ -120,6 +119,8 @@ cask "keka"
 cask "maccy"
 # Markdown editor with live preview and syntax highlighting
 cask "macdown-3000"
+# Temperature monitor and fan control
+cask "alvinmr/tap/macfan"
 # Screenshot and screen recording tool
 cask "macshot"
 # Open-source download manager
