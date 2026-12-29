@@ -63,17 +63,6 @@ setopt hist_reduce_blanks
 setopt auto_cd
 setopt correct
 
-# zoxide (smart cd)
-eval "$(zoxide init zsh)"
-
-cd() {
-  if [ -d "$1" ] || [ -z "$1" ]; then
-    builtin cd "$@"
-  else
-    z "$@"
-  fi
-}
-
 # =========================================================
 # 🔧 NVM (Node Version Manager)
 # =========================================================
@@ -86,6 +75,8 @@ export NVM_DIR="$HOME/.nvm"
 # ⚡ COMPLETION (ZSH AUTOCOMPLETE)
 # =========================================================
 
+typeset -U fpath
+fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
 autoload -Uz compinit
 compinit
 
@@ -118,9 +109,6 @@ export LS_COLORS="di=34:ln=36:so=35:pi=33:ex=32:bd=33;01:cd=33;01"
 
 # kubectl completion
 source <(kubectl completion zsh)
-
-# docker / fpath fix
-fpath=(/opt/homebrew/share/zsh/site-functions $fpath)
 
 # =========================================================
 # ⌨️ KEYBINDINGS / WIDGETS
@@ -207,6 +195,21 @@ ffs() {
 # 🧩 PLUGINS ZSH
 # =========================================================
 
+# fzf-tab
+[ -f /opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh ] && \
+  source /opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh
+
+# zoxide (smart cd)
+eval "$(zoxide init zsh)"
+
+cd() {
+  if [ -d "$1" ] || [ -z "$1" ]; then
+    builtin cd "$@"
+  else
+    z "$@"
+  fi
+}
+
 # autosuggestions
 [ -f ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh ] && \
   source ~/.zsh/zsh-autosuggestions/zsh-autosuggestions.zsh
@@ -214,10 +217,6 @@ ffs() {
 # syntax highlighting (sempre por último)
 [ -f ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ] && \
   source ~/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
-
-# fzf-tab
-[ -f /opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh ] && \
-  source /opt/homebrew/opt/fzf-tab/share/fzf-tab/fzf-tab.zsh
 
 # =========================================================
 # 🚀 STARSHIP PROMPT
