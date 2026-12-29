@@ -39,7 +39,7 @@ export FZF_DEFAULT_OPTS="$FZF_DEFAULT_OPTS
 if [ -d {} ]; then
   eza --tree --level=2 --icons {}
 else
-  bat --style=numbers --color=always {} | head -500
+  bat --theme=GitHub --style=numbers --color=always {} | head -500
 fi'
 "
 
@@ -182,12 +182,12 @@ fe() {
 }
 
 ff() {
-  rg --files | fzf --preview 'bat --color=always {}'
+  rg --files | fzf --preview 'bat --theme=GitHub --color=always {}'
 }
 
 ffs() {
   local file
-  file=$(rg -l "$1" | fzf --preview 'bat --color=always {}')
+  file=$(rg -l "$1" | fzf --preview 'bat --theme=GitHub --color=always {}')
   [ -n "$file" ] && nvim "$file"
 }
 
