@@ -4,7 +4,7 @@
 
 # ================================
 
-format = "$directory $git_branch$git_status $nodejs $docker_context $kubernetes $cmd_duration $character"
+format = "$directory $git_branch$git_status $nodejs $python$docker_context $kubernetes $cmd_duration $character"
 
 # --------- PROMPT ----------
 
@@ -37,6 +37,11 @@ symbol = "⬢ "
 style = "bold green"
 format = "[$symbol($version )]($style)"
 detect_files = ["package.json"]
+
+# --------- PYTHON ----------
+
+[python]
+format = '([🐍 $virtualenv]($style) )'
 
 # --------- DOCKER ----------
 
